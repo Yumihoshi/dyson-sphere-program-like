@@ -1,51 +1,69 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEngine.InputSystem.InputAction;
 
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] float moveSpeed = 3.0f;
+    [SerializeField] float jumpForce = 5.0f;
 
-    InputSystem_Actions inputActions;
-    Transform cameraTransform;
+    [SerializeField] Transform groundCheck;
+    [SerializeField] float groundDistance = 0.3f;
+    [SerializeField] LayerMask groundMask;
+
+    InputSystem_Actions _inputActions;
+    Rigidbody _rb;
+    bool _isGrounded;
 
     void Awake()
     {
-        inputActions = new InputSystem_Actions();
-        cameraTransform = Camera.main != null ? Camera.main.transform : null;
-        if (cameraTransform == null)
-        {
-            Debug.LogError("PlayerMovement: 找不到带 MainCamera 标签的摄像机", this);
-        }
+        _inputActions = new InputSystem_Actions();
+    }
+
+    void Start()
+    {
+        _rb = GetComponent<Rigidbody>();
     }
 
     void OnEnable()
     {
-        inputActions.Player.Enable();
+        _inputActions.Player.Enable();
+        _inputActions.Player.Jump.performed += ctx => Jump(ctx);
     }
 
     void OnDisable()
     {
-        inputActions.Player.Disable();
+        _inputActions.Player.Disable();
+        _inputActions.Player.Jump.performed -= ctx => Jump(ctx);
     }
 
     void OnDestroy()
     {
-        inputActions.Dispose();
+        _inputActions.Dispose();
     }
 
     void Update()
     {
-        if (cameraTransform == null)
+        Move();
+    }
+
+    void Move()
+    {
+        Vector2 moveInput = _inputActions.Player.Move.ReadValue<Vector2>();
+        float horizontal = moveInput.x;
+        float vertical = moveInput.y;
+
+        Vector3 moveDirection = transform.right * horizontal + transform.forward * vertical;
+        Vector3 move = moveDirection * (moveSpeed * Time.deltaTime);
+        transform.position += move;
+    }
+
+    void Jump(CallbackContext context)
+    {
+        _isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+        if (context.performed && _isGrounded)
         {
-            return;
+            _rb.linearVelocity = new Vector3(_rb.linearVelocity.x, jumpForce, _rb.linearVelocity.z);
         }
-
-        Vector2 move = inputActions.Player.Move.ReadValue<Vector2>();
-        Vector3 input = new Vector3(move.x, 0f, move.y);
-        Quaternion yawRotation = Quaternion.Euler(0f, cameraTransform.eulerAngles.y, 0f);
-        Vector3 direction = yawRotation * input;
-        direction = Vector3.ClampMagnitude(direction, 1f);
-
-        transform.Translate(direction * (moveSpeed * Time.deltaTime), Space.World);
     }
 }

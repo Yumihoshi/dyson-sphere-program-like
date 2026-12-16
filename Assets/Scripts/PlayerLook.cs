@@ -5,28 +5,28 @@ public class PlayerLook : MonoBehaviour
 {
     [SerializeField] Transform playerBody;
     [SerializeField] float mouseSensitivity = 0.1f;
-    float xRotation;
+    float _xRotation;
 
-    InputSystem_Actions inputActions;
+    InputSystem_Actions _inputActions;
 
     void Awake()
     {
-        inputActions = new InputSystem_Actions();
+        _inputActions = new InputSystem_Actions();
     }
 
     void OnEnable()
     {
-        inputActions.Player.Enable();
+        _inputActions.Player.Enable();
     }
 
     void OnDisable()
     {
-        inputActions.Player.Disable();
+        _inputActions.Player.Disable();
     }
 
     void OnDestroy()
     {
-        inputActions.Dispose();
+        _inputActions.Dispose();
     }
 
     void Start()
@@ -36,14 +36,14 @@ public class PlayerLook : MonoBehaviour
 
     void Update()
     {
-        Vector2 look = inputActions.Player.Look.ReadValue<Vector2>();
+        Vector2 look = _inputActions.Player.Look.ReadValue<Vector2>();
         float mouseX = look.x * mouseSensitivity;
         float mouseY = look.y * mouseSensitivity;
 
-        xRotation -= mouseY;
-        xRotation = Mathf.Clamp(xRotation, -80f, 80f);
+        _xRotation -= mouseY;
+        _xRotation = Mathf.Clamp(_xRotation, -80f, 80f);
 
-        transform.localRotation = Quaternion.Euler(xRotation, 0, 0);
+        transform.localRotation = Quaternion.Euler(_xRotation, 0, 0);
         playerBody.Rotate(Vector3.up * mouseX);
     }
 }
