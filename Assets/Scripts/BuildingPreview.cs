@@ -4,11 +4,18 @@ using UnityEngine.InputSystem;
 public class BuildingPreview : MonoBehaviour
 {
     [SerializeField] GridManager gridManager;
+    [SerializeField] BuildingData curBuilding;
+
     [SerializeField] MeshRenderer meshRenderer;
     [SerializeField] Material validMaterial;
     [SerializeField] Material invalidMaterial;
+
+    [SerializeField] LayerMask groundMask;
+
     public bool CanPlace => _canPlace;
+    public Vector2Int CurrentGridPosition => _curGridPosition;
     bool _canPlace;
+    Vector2Int _curGridPosition;
 
     void Update()
     {
@@ -26,16 +33,14 @@ public class BuildingPreview : MonoBehaviour
         Vector3 mousePosition = Mouse.current.position.ReadValue();
         Ray ray = Camera.main.ScreenPointToRay(mousePosition);
 
-        if (Physics.Raycast(ray, out RaycastHit hit))
+        if (Physics.Raycast(ray, out RaycastHit hit, 100f, groundMask))
         {
-            Vector2Int gridPosition = gridManager.WorldToGrid(hit.point);
-            Vector3 snappedPosition = gridManager.GridToWorld(gridPosition);
+            _curGridPosition = gridManager.WorldToGrid(hit.point);
+            _curGridPosition = gridManager.ClampToGrid(_curGridPosition, curBuilding.size);
+            Vector3 snappedPosition = gridManager.GridToWorld(_curGridPosition, curBuilding.size);
 
-            if (gridManager.IsInsideGrid(gridPosition))
-            {
-                transform.position = snappedPosition;
-                _canPlace = !gridManager.IsCellOccupied(gridPosition);
-            }
+            transform.position = snappedPosition;
+            _canPlace = gridManager.CanPlaceBuilding(_curGridPosition, curBuilding.size);
         }
     }
 }

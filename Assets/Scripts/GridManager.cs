@@ -10,31 +10,11 @@ public class GridManager : MonoBehaviour
 
     Dictionary<Vector2Int, GameObject> occupiedCells = new();
 
-    Vector3 _originPosition;
-
-    void Start()
-    {
-        _originPosition = transform.position;
-    }
+    Vector3 _originPosition => transform.position;
 
     void OnDrawGizmos()
     {
         DrawGrid();
-    }
-
-    public bool IsInsideGrid(Vector2Int gridPosition)
-    {
-        return gridPosition.x >= 0 && gridPosition.x < width && gridPosition.y >= 0 && gridPosition.y < height;
-    }
-
-    public bool IsCellOccupied(Vector2Int gridPosition)
-    {
-        return occupiedCells.ContainsKey(gridPosition);
-    }
-
-    public void OccupyCell(Vector2Int gridPosition, GameObject building)
-    {
-        occupiedCells[gridPosition] = building;
     }
 
     void DrawGrid()
@@ -64,10 +44,45 @@ public class GridManager : MonoBehaviour
         return new Vector2Int(x, z);
     }
 
-    public Vector3 GridToWorld(Vector2Int gridPosition)
+    public Vector2Int ClampToGrid(Vector2Int position, Vector2Int size)
     {
-        float x = gridPosition.x * cellSize + cellSize / 2f;
-        float z = gridPosition.y * cellSize + cellSize / 2f;
-        return _originPosition + new Vector3(x, 0, z);
+        int x = Mathf.Clamp(position.x, 0, width - size.x);
+        int y = Mathf.Clamp(position.y, 0, height - size.y);
+        return new Vector2Int(x, y);
+    }
+
+    public Vector3 GridToWorld(Vector2Int gridPosition, Vector2Int size)
+    {
+        Vector3 worldPosition = _originPosition;
+        worldPosition.x += gridPosition.x * cellSize + (size.x * cellSize) / 2f;
+        worldPosition.z += gridPosition.y * cellSize + (size.y * cellSize) / 2f;
+        return worldPosition;
+    }
+
+    public bool CanPlaceBuilding(Vector2Int origin, Vector2Int size)
+    {
+        for (int x = 0; x < size.x; x++)
+        {
+            for (int y = 0; y < size.y; y++)
+            {
+                Vector2Int position = origin + new Vector2Int(x, y);
+
+                if (occupiedCells.ContainsKey(position)) return false;
+            }
+        }
+
+        return true;
+    }
+
+    public void OccupyArea(Vector2Int origin, Vector2Int size, GameObject building)
+    {
+        for (int x = 0; x < size.x; x++)
+        {
+            for (int y = 0; y < size.y; y++)
+            {
+                Vector2Int position = origin + new Vector2Int(x, y);
+                occupiedCells.Add(position, building);
+            }
+        }
     }
 }
