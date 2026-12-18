@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+[ExecuteAlways]
 public class GridManager : MonoBehaviour
 {
     [SerializeField] int width = 20;
@@ -62,7 +63,7 @@ public class GridManager : MonoBehaviour
         int z = Mathf.FloorToInt(localPosition.z / cellSize);
         return new Vector2Int(x, z);
     }
-    
+
     public Vector3 GridToWorld(Vector2Int gridPosition)
     {
         float x = gridPosition.x * cellSize + cellSize / 2f;

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 961f8b70e49ab0640af1b64192bff020, type: 3}
-  m_Name: TestCube
+  m_Name: 1_Conveyor
   m_EditorClassIdentifier: Assembly-CSharp::BuildingData
-  buildingName: Cube
-  prefab: {fileID: 9166175782783322903, guid: 6715313d4f46dce45976cfbc4b3dc96c, type: 3}
+  buildingName: 1_Conveyor
+  prefab: {fileID: 6096497115632014481, guid: cfcd1f2461680c84bbddf91e4ae99eb4, type: 3}
