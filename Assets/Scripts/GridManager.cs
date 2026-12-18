@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GridManager : MonoBehaviour
@@ -5,6 +6,9 @@ public class GridManager : MonoBehaviour
     [SerializeField] int width = 20;
     [SerializeField] int height = 20;
     [SerializeField] float cellSize = 2f;
+
+    Dictionary<Vector2Int, GameObject> occupiedCells = new();
+
     Vector3 _originPosition;
 
     void Start()
@@ -20,6 +24,16 @@ public class GridManager : MonoBehaviour
     public bool IsInsideGrid(Vector2Int gridPosition)
     {
         return gridPosition.x >= 0 && gridPosition.x < width && gridPosition.y >= 0 && gridPosition.y < height;
+    }
+
+    public bool IsCellOccupied(Vector2Int gridPosition)
+    {
+        return occupiedCells.ContainsKey(gridPosition);
+    }
+
+    public void OccupyCell(Vector2Int gridPosition, GameObject building)
+    {
+        occupiedCells[gridPosition] = building;
     }
 
     void DrawGrid()

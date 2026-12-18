@@ -14,10 +14,12 @@ public class BuildingManager : MonoBehaviour
     
     private void PlaceBuilding()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current.leftButton.wasPressedThisFrame && preview.CanPlace)
         {
             Vector3 placementPosition = preview.transform.position;
-            Instantiate(curBuilding.prefab, placementPosition, Quaternion.identity);
+            GameObject placedObject = Instantiate(curBuilding.prefab, placementPosition, Quaternion.identity);
+            Vector2Int gridPosition = gridManager.WorldToGrid(placementPosition);
+            gridManager.OccupyCell(gridPosition, placedObject);
         }
     }
 }

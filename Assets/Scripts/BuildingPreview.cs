@@ -4,10 +4,21 @@ using UnityEngine.InputSystem;
 public class BuildingPreview : MonoBehaviour
 {
     [SerializeField] GridManager gridManager;
+    [SerializeField] MeshRenderer meshRenderer;
+    [SerializeField] Material validMaterial;
+    [SerializeField] Material invalidMaterial;
+    public bool CanPlace => _canPlace;
+    bool _canPlace;
 
     void Update()
     {
         FollowMouse();
+        UpdateVisual();
+    }
+
+    void UpdateVisual()
+    {
+        meshRenderer.material = _canPlace ? validMaterial : invalidMaterial;
     }
     
     void FollowMouse()
@@ -23,6 +34,7 @@ public class BuildingPreview : MonoBehaviour
             if (gridManager.IsInsideGrid(gridPosition))
             {
                 transform.position = snappedPosition;
+                _canPlace = !gridManager.IsCellOccupied(gridPosition);
             }
         }
     }
