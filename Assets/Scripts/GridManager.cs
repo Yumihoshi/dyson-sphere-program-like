@@ -1,39 +1,32 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[ExecuteAlways]
 public class GridManager : MonoBehaviour
 {
     [SerializeField] int width = 20;
     [SerializeField] int height = 20;
     [SerializeField] float cellSize = 2f;
+    [SerializeField] Transform gridVisual;
 
     Dictionary<Vector2Int, GameObject> occupiedCells = new();
 
     Vector3 _originPosition => transform.position;
 
-    void OnDrawGizmos()
+    void Start()
     {
-        DrawGrid();
+        SetupGridVisual();
     }
 
-    void DrawGrid()
+    void SetupGridVisual()
     {
-        Gizmos.color = Color.white;
+        float worldWidth = width * cellSize;
+        float worldHeight = height * cellSize;
 
-        for (int x = 0; x <= width; x++)
-        {
-            Vector3 startPos = _originPosition + new Vector3(x * cellSize, 0, 0);
-            Vector3 endPos = _originPosition + new Vector3(x * cellSize, 0, height * cellSize);
-            Gizmos.DrawLine(startPos, endPos);
-        }
+        gridVisual.localScale = new Vector3(worldWidth / 10, 1, worldHeight / 10);
+        gridVisual.position = _originPosition + new Vector3(worldWidth / 2, 0.1f, worldHeight / 2);
 
-        for (int z = 0; z <= height; z++)
-        {
-            Vector3 startPos = _originPosition + new Vector3(0, 0, z * cellSize);
-            Vector3 endPos = _originPosition + new Vector3(width * cellSize, 0, z * cellSize);
-            Gizmos.DrawLine(startPos, endPos);
-        }
+        Renderer renderer = gridVisual.GetComponent<Renderer>();
+        renderer.material.mainTextureScale = new Vector2(width, height);
     }
 
     public Vector2Int WorldToGrid(Vector3 worldPosition)

@@ -12,6 +12,10 @@ public class BuildingPreview : MonoBehaviour
     [SerializeField] Material invalidMaterial;
 
     [SerializeField] LayerMask groundMask;
+    [SerializeField] Transform topOutline;
+    [SerializeField] Transform backOutline;
+    [SerializeField] Transform leftOutline;
+    [SerializeField] Transform rightOutline;
 
     public bool CanPlace => _canPlace;
     public Vector2Int CurrentGridPosition => _curGridPosition;
@@ -31,23 +35,43 @@ public class BuildingPreview : MonoBehaviour
     {
         FollowMouse();
         UpdateVisual();
+        UpdateOutline();
     }
 
     void OnEnable()
     {
         _inputActions.Player.Enable();
-        _inputActions.Player.RotateBuilding.performed += ctx => RotatePreview(ctx);
+        _inputActions.Player.RotateBuilding.performed += RotatePreview;
     }
 
     void OnDisable()
     {
         _inputActions.Player.Disable();
-        _inputActions.Player.RotateBuilding.performed -= ctx => RotatePreview(ctx);
+        _inputActions.Player.RotateBuilding.performed -= RotatePreview;
     }
 
     void OnDestroy()
     {
         _inputActions.Dispose();
+    }
+
+    void UpdateOutline()
+    {
+        float width = CurrentSize.x * 2;
+        float height = CurrentSize.y * 2;
+        float thickness = 0.1f;
+
+        topOutline.localScale = new Vector3(width, thickness, thickness);
+        backOutline.localScale = new Vector3(width, thickness, thickness);
+
+        leftOutline.localScale = new Vector3(thickness, thickness, height);
+        rightOutline.localScale = new Vector3(thickness, thickness, height);
+
+        topOutline.localPosition = new Vector3(0, 0.02f, height / 2);
+        backOutline.localPosition = new Vector3(0, 0.02f, -height / 2);
+
+        leftOutline.localPosition = new Vector3(-width / 2, 0.02f, 0);
+        rightOutline.localPosition = new Vector3(width / 2, 0.02f, 0);
     }
 
     void RotatePreview(CallbackContext context)

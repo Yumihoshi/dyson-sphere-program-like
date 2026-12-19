@@ -28,13 +28,13 @@ public class PlayerMovement : MonoBehaviour
     void OnEnable()
     {
         _inputActions.Player.Enable();
-        _inputActions.Player.Jump.performed += ctx => Jump(ctx);
+        _inputActions.Player.Jump.performed += Jump;
     }
 
     void OnDisable()
     {
         _inputActions.Player.Disable();
-        _inputActions.Player.Jump.performed -= ctx => Jump(ctx);
+        _inputActions.Player.Jump.performed -= Jump;
     }
 
     void OnDestroy()
