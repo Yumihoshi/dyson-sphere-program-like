@@ -16,8 +16,8 @@ public class BuildingManager : MonoBehaviour
     {
         if (Mouse.current.leftButton.wasPressedThisFrame && preview.CanPlace)
         {
-            GameObject placedObject = Instantiate(curBuilding.prefab, preview.transform.position, Quaternion.identity);
-            gridManager.OccupyArea(preview.CurrentGridPosition, curBuilding.size, placedObject);
+            GameObject placedObject = Instantiate(curBuilding.prefab, preview.transform.position, preview.transform.rotation);
+            gridManager.OccupyArea(preview.CurrentGridPosition, preview.CurrentSizeDate, placedObject);
         }
     }
 }
