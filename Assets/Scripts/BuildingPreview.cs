@@ -5,9 +5,9 @@ using static UnityEngine.InputSystem.InputAction;
 public class BuildingPreview : MonoBehaviour
 {
     [SerializeField] GridManager gridManager;
-    [SerializeField] BuildingData curBuilding;
+    BuildingData _curBuilding;
 
-    [SerializeField] MeshRenderer meshRenderer;
+    Renderer[] _curRenderers;
     [SerializeField] Material validMaterial;
     [SerializeField] Material invalidMaterial;
 
@@ -16,6 +16,7 @@ public class BuildingPreview : MonoBehaviour
     [SerializeField] Transform backOutline;
     [SerializeField] Transform leftOutline;
     [SerializeField] Transform rightOutline;
+    [SerializeField] Transform visualHolder;
 
     public bool CanPlace => _canPlace;
     public Vector2Int CurrentGridPosition => _curGridPosition;
@@ -24,7 +25,8 @@ public class BuildingPreview : MonoBehaviour
     bool _canPlace;
     Vector2Int _curGridPosition;
     int _rotation;
-    Vector2Int CurrentSize => _rotation % 180 == 0 ? curBuilding.size : new Vector2Int(curBuilding.size.y, curBuilding.size.x);
+    Vector2Int CurrentSize => _rotation % 180 == 0 ? _curBuilding.size : new Vector2Int(_curBuilding.size.y, _curBuilding.size.x);
+    GameObject _curVisual;
 
     void Awake()
     {
@@ -55,6 +57,21 @@ public class BuildingPreview : MonoBehaviour
         _inputActions.Dispose();
     }
 
+    public void SetBuilding(BuildingData building)
+    {
+        _curBuilding = building;
+
+        if (_curVisual != null)
+        {
+            Destroy(_curVisual);
+        }
+
+        _curVisual = Instantiate(building.previewPrefab, visualHolder);
+        _curRenderers = _curVisual.GetComponentsInChildren<Renderer>();
+        _curVisual.transform.localPosition = Vector3.zero;
+        _curVisual.transform.localRotation = Quaternion.identity;
+    }
+
     void UpdateOutline()
     {
         float width = CurrentSize.x * 2;
@@ -76,14 +93,18 @@ public class BuildingPreview : MonoBehaviour
 
     void RotatePreview(CallbackContext context)
     {
-        if (!context.performed) return;
         _rotation += 90;
         transform.rotation = Quaternion.Euler(0, _rotation, 0);
     }
 
     void UpdateVisual()
     {
-        meshRenderer.material = _canPlace ? validMaterial : invalidMaterial;
+        if (_curRenderers == null) return;
+        Material targetMaterial = _canPlace ? validMaterial : invalidMaterial;
+        foreach (Renderer renderer in _curRenderers)
+        {
+            renderer.material = targetMaterial;
+        }
     }
 
     void FollowMouse()

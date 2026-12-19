@@ -201,6 +201,16 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""SelectBuilding"",
+                    ""type"": ""Button"",
+                    ""id"": ""559e432f-66ec-48a9-b25c-1cc8093a3b75"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -608,6 +618,83 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""ToggleBuildingMode"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8d524f0f-d05e-4ce1-9922-0467b088ced3"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""SelectBuilding"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""26a785e6-16bc-4cec-8a6f-6ec662f746a4"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""SelectBuilding"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2e34a657-2480-4133-85f4-db19913da823"",
+                    ""path"": ""<Keyboard>/3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""SelectBuilding"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""76758f39-6401-49d5-a310-651b142a30ce"",
+                    ""path"": ""<Keyboard>/4"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""SelectBuilding"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""dc8c3109-66f0-4890-a720-a62c483b193a"",
+                    ""path"": ""<Keyboard>/5"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""SelectBuilding"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c96b111d-4432-4215-90dd-697a4106cdde"",
+                    ""path"": ""<Keyboard>/6"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SelectBuilding"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""3fc202e2-8c1b-41d4-8529-091fe09e6b07"",
+                    ""path"": ""<Keyboard>/7"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SelectBuilding"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1216,6 +1303,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_Sprint = m_Player.FindAction("Sprint", throwIfNotFound: true);
         m_Player_RotateBuilding = m_Player.FindAction("RotateBuilding", throwIfNotFound: true);
         m_Player_ToggleBuildingMode = m_Player.FindAction("ToggleBuildingMode", throwIfNotFound: true);
+        m_Player_SelectBuilding = m_Player.FindAction("SelectBuilding", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1320,6 +1408,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Sprint;
     private readonly InputAction m_Player_RotateBuilding;
     private readonly InputAction m_Player_ToggleBuildingMode;
+    private readonly InputAction m_Player_SelectBuilding;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1375,6 +1464,10 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/ToggleBuildingMode".
         /// </summary>
         public InputAction @ToggleBuildingMode => m_Wrapper.m_Player_ToggleBuildingMode;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/SelectBuilding".
+        /// </summary>
+        public InputAction @SelectBuilding => m_Wrapper.m_Player_SelectBuilding;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1434,6 +1527,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @ToggleBuildingMode.started += instance.OnToggleBuildingMode;
             @ToggleBuildingMode.performed += instance.OnToggleBuildingMode;
             @ToggleBuildingMode.canceled += instance.OnToggleBuildingMode;
+            @SelectBuilding.started += instance.OnSelectBuilding;
+            @SelectBuilding.performed += instance.OnSelectBuilding;
+            @SelectBuilding.canceled += instance.OnSelectBuilding;
         }
 
         /// <summary>
@@ -1478,6 +1574,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @ToggleBuildingMode.started -= instance.OnToggleBuildingMode;
             @ToggleBuildingMode.performed -= instance.OnToggleBuildingMode;
             @ToggleBuildingMode.canceled -= instance.OnToggleBuildingMode;
+            @SelectBuilding.started -= instance.OnSelectBuilding;
+            @SelectBuilding.performed -= instance.OnSelectBuilding;
+            @SelectBuilding.canceled -= instance.OnSelectBuilding;
         }
 
         /// <summary>
@@ -1855,6 +1954,13 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnToggleBuildingMode(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SelectBuilding" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSelectBuilding(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.
