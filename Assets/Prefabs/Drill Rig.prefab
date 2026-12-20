@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3283329867342753356}
+  - component: {fileID: -4312818028009972176}
   m_Layer: 0
   m_Name: Drill Rig
   m_TagString: Untagged
@@ -32,6 +33,22 @@ Transform:
   - {fileID: 5672399463680915863}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-4312818028009972176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1414137611435204764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2ae760b07c6d664582c03ca15ede318, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlacedBuilding
+  Origin: {x: 0, y: 0}
+  Size: {x: 0, y: 0}
+  _defaultMaterial: {fileID: 2100000, guid: f97fb110b742ee54d9387e70fc2a141a, type: 2}
+  _highlightMaterial: {fileID: 2100000, guid: 4fd963620d46eb947a269eb96887f863, type: 2}
 --- !u!1 &4897922592301800277
 GameObject:
   m_ObjectHideFlags: 0

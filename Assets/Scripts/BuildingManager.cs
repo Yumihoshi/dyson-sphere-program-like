@@ -12,6 +12,7 @@ public class BuildingManager : MonoBehaviour
     bool _removeMode;
     int _curBuildingIndex;
     BuildingData _curBuilding => _buildings[_curBuildingIndex];
+    PlacedBuilding _curHighlightBuilding;
 
     void Awake()
     {
@@ -64,6 +65,7 @@ public class BuildingManager : MonoBehaviour
         if (Physics.Raycast(ray, out RaycastHit hit))
         {
             PlacedBuilding placedBuilding = hit.collider.GetComponentInParent<PlacedBuilding>();
+            UpdateRemoveHighlight(placedBuilding);
             if (placedBuilding == null)
             {
                 return;
@@ -74,6 +76,25 @@ public class BuildingManager : MonoBehaviour
                 _gridManager.ClearArea(placedBuilding.Origin, placedBuilding.Size);
                 Destroy(placedBuilding.gameObject);
             }
+        }
+        else
+        {
+            UpdateRemoveHighlight(null);
+        }
+    }
+
+    void UpdateRemoveHighlight(PlacedBuilding building)
+    {
+        if (_curHighlightBuilding != null)
+        {
+            _curHighlightBuilding.SetHighlight(false);
+        }
+
+        _curHighlightBuilding = building;
+
+        if (_curHighlightBuilding != null)
+        {
+            _curHighlightBuilding.SetHighlight(true);
         }
     }
 
@@ -92,12 +113,14 @@ public class BuildingManager : MonoBehaviour
         if (_removeMode && _buildingMode)
         {
             _removeMode = false;
+            UpdateRemoveHighlight(null);
         }
     }
 
     void ToggleRemoveMode(CallbackContext context)
     {
         _removeMode = !_removeMode;
+        UpdateRemoveHighlight(null);
         if (_buildingMode && _removeMode)
         {
             _buildingMode = false;
@@ -110,7 +133,7 @@ public class BuildingManager : MonoBehaviour
         if (Mouse.current.leftButton.wasPressedThisFrame && _preview.CanPlace)
         {
             GameObject placedObject = Instantiate(_curBuilding.Prefab, _preview.transform.position, _preview.transform.rotation);
-            PlacedBuilding placedBuilding = placedObject.AddComponent<PlacedBuilding>();
+            PlacedBuilding placedBuilding = placedObject.GetComponent<PlacedBuilding>();
             placedBuilding.Origin = _preview.CurrentGridPosition;
             placedBuilding.Size = _preview.CurrentSizeData;
             _gridManager.OccupyArea(_preview.CurrentGridPosition, _preview.CurrentSizeData, placedObject);
