@@ -8570,18 +8570,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28e7196fac3a12743bfad6ae92722cf0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingPreview
-  gridManager: {fileID: 1360748152}
-  validMaterial: {fileID: 2100000, guid: a9440de3af96b37438a8337838081235, type: 2}
-  invalidMaterial: {fileID: 2100000, guid: c426b5edd36103f438806fcf145d7ddf, type: 2}
-  groundMask:
+  _gridManager: {fileID: 1360748152}
+  _validMaterial: {fileID: 2100000, guid: a9440de3af96b37438a8337838081235, type: 2}
+  _invalidMaterial: {fileID: 2100000, guid: c426b5edd36103f438806fcf145d7ddf, type: 2}
+  _groundMask:
     serializedVersion: 2
     m_Bits: 8
-  topOutline: {fileID: 1293380974}
-  backOutline: {fileID: 1015978876}
-  leftOutline: {fileID: 1280126097}
-  rightOutline: {fileID: 1919055108}
-  visualHolder: {fileID: 726186622}
-  outlineParts: {fileID: 1854670284}
+  _topOutline: {fileID: 1293380974}
+  _backOutline: {fileID: 1015978876}
+  _leftOutline: {fileID: 1280126097}
+  _rightOutline: {fileID: 1919055108}
+  _visualHolder: {fileID: 726186622}
+  _outlineParts: {fileID: 1854670284}
 --- !u!1001 &729178788
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11642,11 +11642,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86cbaff787c99044cae41614c284419d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 6
-  jumpForce: 5
-  groundCheck: {fileID: 619638750}
-  groundDistance: 0.3
-  groundMask:
+  _moveSpeed: 6
+  _jumpForce: 5
+  _groundCheck: {fileID: 619638750}
+  _groundDistance: 0.3
+  _groundMask:
     serializedVersion: 2
     m_Bits: 8
 --- !u!54 &917693768
@@ -16870,10 +16870,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 535c73b80381ac3428382c9a731490b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridManager
-  width: 26
-  height: 29
-  cellSize: 2
-  gridVisual: {fileID: 413512932}
+  _width: 26
+  _height: 29
+  _cellSize: 2
+  _gridVisual: {fileID: 413512932}
 --- !u!114 &1360748153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16886,8 +16886,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 608dfe365a49bf04e8569becb542ab58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingManager
-  gridManager: {fileID: 1360748152}
-  buildings:
+  _gridManager: {fileID: 1360748152}
+  _buildings:
   - {fileID: 11400000, guid: 838c293791144aa44916aa1291d27740, type: 2}
   - {fileID: 11400000, guid: 00154af10f192db4693b1f7680fc2fa0, type: 2}
   - {fileID: 11400000, guid: 56239fe753f397b4cbae83f63aeff1b6, type: 2}
@@ -16895,7 +16895,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8dc487b7821c6bf4db5915ffe4110e87, type: 2}
   - {fileID: 11400000, guid: 6428ef719c7a0a04e95e42c5785d4e42, type: 2}
   - {fileID: 11400000, guid: 72c37aac10d116841b3cc2ac414a5134, type: 2}
-  preview: {fileID: 726186623}
+  _preview: {fileID: 726186623}
 --- !u!1001 &1370230694
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22220,8 +22220,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51a88a6fdcac7394da8a697dafe238c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
-  playerBody: {fileID: 917693766}
-  mouseSensitivity: 0.1
+  _playerBody: {fileID: 917693766}
+  _mouseSensitivity: 0.1
 --- !u!1001 &1804109574
 PrefabInstance:
   m_ObjectHideFlags: 0

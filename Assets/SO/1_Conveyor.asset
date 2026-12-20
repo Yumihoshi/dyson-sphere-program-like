@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 961f8b70e49ab0640af1b64192bff020, type: 3}
   m_Name: 1_Conveyor
   m_EditorClassIdentifier: Assembly-CSharp::BuildingData
-  buildingName: 1_Conveyor
-  prefab: {fileID: 6096497115632014481, guid: cfcd1f2461680c84bbddf91e4ae99eb4, type: 3}
-  size: {x: 1, y: 1}
-  previewPrefab: {fileID: 6096497115632014481, guid: fb0d609c844f6ad4aa107d1e9603b230, type: 3}
+  BuildingName: 1_Conveyor
+  Prefab: {fileID: 6096497115632014481, guid: cfcd1f2461680c84bbddf91e4ae99eb4, type: 3}
+  Size: {x: 1, y: 1}
+  PreviewPrefab: {fileID: 6096497115632014481, guid: fb0d609c844f6ad4aa107d1e9603b230, type: 3}

@@ -4,12 +4,12 @@ using static UnityEngine.InputSystem.InputAction;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] float moveSpeed = 3.0f;
-    [SerializeField] float jumpForce = 5.0f;
+    [SerializeField] float _moveSpeed = 3.0f;
+    [SerializeField] float _jumpForce = 5.0f;
 
-    [SerializeField] Transform groundCheck;
-    [SerializeField] float groundDistance = 0.3f;
-    [SerializeField] LayerMask groundMask;
+    [SerializeField] Transform _groundCheck;
+    [SerializeField] float _groundDistance = 0.3f;
+    [SerializeField] LayerMask _groundMask;
 
     InputSystem_Actions _inputActions;
     Rigidbody _rb;
@@ -54,16 +54,16 @@ public class PlayerMovement : MonoBehaviour
         float vertical = moveInput.y;
 
         Vector3 moveDirection = transform.right * horizontal + transform.forward * vertical;
-        Vector3 move = moveDirection * (moveSpeed * Time.deltaTime);
+        Vector3 move = moveDirection * (_moveSpeed * Time.deltaTime);
         transform.position += move;
     }
 
     void Jump(CallbackContext context)
     {
-        _isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+        _isGrounded = Physics.CheckSphere(_groundCheck.position, _groundDistance, _groundMask);
         if (context.performed && _isGrounded)
         {
-            _rb.linearVelocity = new Vector3(_rb.linearVelocity.x, jumpForce, _rb.linearVelocity.z);
+            _rb.linearVelocity = new Vector3(_rb.linearVelocity.x, _jumpForce, _rb.linearVelocity.z);
         }
     }
 }

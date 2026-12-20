@@ -3,8 +3,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerLook : MonoBehaviour
 {
-    [SerializeField] Transform playerBody;
-    [SerializeField] float mouseSensitivity = 0.1f;
+    [SerializeField] Transform _playerBody;
+    [SerializeField] float _mouseSensitivity = 0.1f;
     float _xRotation;
 
     InputSystem_Actions _inputActions;
@@ -37,13 +37,13 @@ public class PlayerLook : MonoBehaviour
     void Update()
     {
         Vector2 look = _inputActions.Player.Look.ReadValue<Vector2>();
-        float mouseX = look.x * mouseSensitivity;
-        float mouseY = look.y * mouseSensitivity;
+        float mouseX = look.x * _mouseSensitivity;
+        float mouseY = look.y * _mouseSensitivity;
 
         _xRotation -= mouseY;
         _xRotation = Mathf.Clamp(_xRotation, -80f, 80f);
 
         transform.localRotation = Quaternion.Euler(_xRotation, 0, 0);
-        playerBody.Rotate(Vector3.up * mouseX);
+        _playerBody.Rotate(Vector3.up * mouseX);
     }
 }

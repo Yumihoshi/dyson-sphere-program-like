@@ -4,29 +4,29 @@ using static UnityEngine.InputSystem.InputAction;
 
 public class BuildingPreview : MonoBehaviour
 {
-    [SerializeField] GridManager gridManager;
+    [SerializeField] GridManager _gridManager;
     BuildingData _curBuilding;
 
     Renderer[] _curRenderers;
-    [SerializeField] Material validMaterial;
-    [SerializeField] Material invalidMaterial;
+    [SerializeField] Material _validMaterial;
+    [SerializeField] Material _invalidMaterial;
 
-    [SerializeField] LayerMask groundMask;
-    [SerializeField] Transform topOutline;
-    [SerializeField] Transform backOutline;
-    [SerializeField] Transform leftOutline;
-    [SerializeField] Transform rightOutline;
-    [SerializeField] Transform visualHolder;
-    [SerializeField] Transform outlineParts;
+    [SerializeField] LayerMask _groundMask;
+    [SerializeField] Transform _topOutline;
+    [SerializeField] Transform _backOutline;
+    [SerializeField] Transform _leftOutline;
+    [SerializeField] Transform _rightOutline;
+    [SerializeField] Transform _visualHolder;
+    [SerializeField] Transform _outlineParts;
 
     public bool CanPlace => _canPlace;
     public Vector2Int CurrentGridPosition => _curGridPosition;
-    public Vector2Int CurrentSizeData => CurrentSize;
+    public Vector2Int CurrentSizeData => _curSize;
     InputSystem_Actions _inputActions;
     bool _canPlace;
     Vector2Int _curGridPosition;
     int _rotation;
-    Vector2Int CurrentSize => _rotation % 180 == 0 ? _curBuilding.size : new Vector2Int(_curBuilding.size.y, _curBuilding.size.x);
+    Vector2Int _curSize => _rotation % 180 == 0 ? _curBuilding.Size : new Vector2Int(_curBuilding.Size.y, _curBuilding.Size.x);
     GameObject _curVisual;
 
     void Awake()
@@ -67,7 +67,7 @@ public class BuildingPreview : MonoBehaviour
             Destroy(_curVisual);
         }
 
-        _curVisual = Instantiate(building.previewPrefab, visualHolder);
+        _curVisual = Instantiate(building.PreviewPrefab, _visualHolder);
         _curRenderers = _curVisual.GetComponentsInChildren<Renderer>();
         _curVisual.transform.localPosition = Vector3.zero;
         _curVisual.transform.localRotation = Quaternion.identity;
@@ -75,37 +75,37 @@ public class BuildingPreview : MonoBehaviour
 
     void UpdateOutline()
     {
-        float width = CurrentSize.x * 2;
-        float height = CurrentSize.y * 2;
+        float width = _curSize.x * 2;
+        float height = _curSize.y * 2;
         float thickness = 0.1f;
 
-        topOutline.localScale = new Vector3(width, thickness, thickness);
-        backOutline.localScale = new Vector3(width, thickness, thickness);
+        _topOutline.localScale = new Vector3(width, thickness, thickness);
+        _backOutline.localScale = new Vector3(width, thickness, thickness);
 
-        leftOutline.localScale = new Vector3(thickness, thickness, height);
-        rightOutline.localScale = new Vector3(thickness, thickness, height);
+        _leftOutline.localScale = new Vector3(thickness, thickness, height);
+        _rightOutline.localScale = new Vector3(thickness, thickness, height);
 
-        topOutline.localPosition = new Vector3(0, 0.02f, height / 2);
-        backOutline.localPosition = new Vector3(0, 0.02f, -height / 2);
+        _topOutline.localPosition = new Vector3(0, 0.02f, height / 2);
+        _backOutline.localPosition = new Vector3(0, 0.02f, -height / 2);
 
-        leftOutline.localPosition = new Vector3(-width / 2, 0.02f, 0);
-        rightOutline.localPosition = new Vector3(width / 2, 0.02f, 0);
+        _leftOutline.localPosition = new Vector3(-width / 2, 0.02f, 0);
+        _rightOutline.localPosition = new Vector3(width / 2, 0.02f, 0);
 
-        outlineParts.localRotation = transform.rotation;
+        _outlineParts.localRotation = transform.rotation;
     }
 
     void RotatePreview(CallbackContext context)
     {
         _rotation += 90;
         transform.rotation = Quaternion.Euler(0, _rotation, 0);
-        _curGridPosition = gridManager.ClampToGrid(_curGridPosition, CurrentSize);
-        transform.position = gridManager.GridToWorld(_curGridPosition, CurrentSize);
+        _curGridPosition = _gridManager.ClampToGrid(_curGridPosition, _curSize);
+        transform.position = _gridManager.GridToWorld(_curGridPosition, _curSize);
     }
 
     void UpdateVisual()
     {
         if (_curRenderers == null) return;
-        Material targetMaterial = _canPlace ? validMaterial : invalidMaterial;
+        Material targetMaterial = _canPlace ? _validMaterial : _invalidMaterial;
         foreach (Renderer renderer in _curRenderers)
         {
             renderer.material = targetMaterial;
@@ -117,14 +117,14 @@ public class BuildingPreview : MonoBehaviour
         Vector3 mousePosition = Mouse.current.position.ReadValue();
         Ray ray = Camera.main.ScreenPointToRay(mousePosition);
 
-        if (Physics.Raycast(ray, out RaycastHit hit, 100f, groundMask))
+        if (Physics.Raycast(ray, out RaycastHit hit, 100f, _groundMask))
         {
-            _curGridPosition = gridManager.WorldToGrid(hit.point);
-            _curGridPosition = gridManager.ClampToGrid(_curGridPosition, CurrentSize);
-            Vector3 snappedPosition = gridManager.GridToWorld(_curGridPosition, CurrentSize);
+            _curGridPosition = _gridManager.WorldToGrid(hit.point);
+            _curGridPosition = _gridManager.ClampToGrid(_curGridPosition, _curSize);
+            Vector3 snappedPosition = _gridManager.GridToWorld(_curGridPosition, _curSize);
 
             transform.position = snappedPosition;
-            _canPlace = gridManager.CanPlaceBuilding(_curGridPosition, CurrentSize);
+            _canPlace = _gridManager.CanPlaceBuilding(_curGridPosition, _curSize);
         }
     }
 }

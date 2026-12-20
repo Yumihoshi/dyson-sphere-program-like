@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 1192304331225936384}
   - component: {fileID: 5579008500660155531}
   - component: {fileID: 7434391639953411225}
+  - component: {fileID: 7049254385104757828}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -216,6 +217,27 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &7049254385104757828
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3752872164961437979}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.08118147, y: 0.10578532, z: 0.05623627}
+  m_Center: {x: 0.0000000018626451, y: 0.0019737105, z: 0.028118135}
 --- !u!1 &4963110505886745723
 GameObject:
   m_ObjectHideFlags: 0

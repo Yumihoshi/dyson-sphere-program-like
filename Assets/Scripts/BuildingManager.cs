@@ -4,13 +4,14 @@ using static UnityEngine.InputSystem.InputAction;
 
 public class BuildingManager : MonoBehaviour
 {
-    [SerializeField] GridManager gridManager;
-    [SerializeField] BuildingData[] buildings;
-    [SerializeField] BuildingPreview preview;
+    [SerializeField] GridManager _gridManager;
+    [SerializeField] BuildingData[] _buildings;
+    [SerializeField] BuildingPreview _preview;
     InputSystem_Actions _inputActions;
     bool _buildingMode;
+    bool _removeMode;
     int _curBuildingIndex;
-    BuildingData CurBuilding => buildings[_curBuildingIndex];
+    BuildingData _curBuilding => _buildings[_curBuildingIndex];
 
     void Awake()
     {
@@ -22,12 +23,13 @@ public class BuildingManager : MonoBehaviour
         _inputActions.Player.Enable();
         _inputActions.Player.ToggleBuildingMode.performed += ToggleBuildMode;
         _inputActions.Player.SelectBuilding.performed += SelectBuilding;
+        _inputActions.Player.ToggleRemoveMode.performed += ToggleRemoveMode;
     }
 
     void Start()
     {
-        preview.SetBuilding(CurBuilding);
-        preview.gameObject.SetActive(false);
+        _preview.SetBuilding(_curBuilding);
+        _preview.gameObject.SetActive(false);
     }
 
     void Update()
@@ -36,12 +38,17 @@ public class BuildingManager : MonoBehaviour
         {
             PlaceBuilding();
         }
+        else if (_removeMode)
+        {
+            RemoveBuilding();
+        }
     }
 
     void OnDisable()
     {
         _inputActions.Player.ToggleBuildingMode.performed -= ToggleBuildMode;
         _inputActions.Player.SelectBuilding.performed -= SelectBuilding;
+        _inputActions.Player.ToggleRemoveMode.performed -= ToggleRemoveMode;
         _inputActions.Player.Disable();
     }
 
@@ -50,26 +57,63 @@ public class BuildingManager : MonoBehaviour
         _inputActions.Dispose();
     }
 
+    void RemoveBuilding()
+    {
+        Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+
+        if (Physics.Raycast(ray, out RaycastHit hit))
+        {
+            PlacedBuilding placedBuilding = hit.collider.GetComponentInParent<PlacedBuilding>();
+            if (placedBuilding == null)
+            {
+                return;
+            }
+
+            if (Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                _gridManager.ClearArea(placedBuilding.Origin, placedBuilding.Size);
+                Destroy(placedBuilding.gameObject);
+            }
+        }
+    }
+
     void SelectBuilding(CallbackContext context)
     {
         if (!_buildingMode) return;
-        if (!(int.TryParse(context.control.name, out int n) && n >= 1 && n <= buildings.Length)) return;
+        if (!(int.TryParse(context.control.name, out int n) && n >= 1 && n <= _buildings.Length)) return;
         _curBuildingIndex = n - 1;
-        preview.SetBuilding(CurBuilding);
+        _preview.SetBuilding(_curBuilding);
     }
 
     void ToggleBuildMode(CallbackContext context)
     {
         _buildingMode = !_buildingMode;
-        preview.gameObject.SetActive(_buildingMode);
+        _preview.gameObject.SetActive(_buildingMode);
+        if (_removeMode && _buildingMode)
+        {
+            _removeMode = false;
+        }
+    }
+
+    void ToggleRemoveMode(CallbackContext context)
+    {
+        _removeMode = !_removeMode;
+        if (_buildingMode && _removeMode)
+        {
+            _buildingMode = false;
+            _preview.gameObject.SetActive(false);
+        }
     }
 
     void PlaceBuilding()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame && preview.CanPlace)
+        if (Mouse.current.leftButton.wasPressedThisFrame && _preview.CanPlace)
         {
-            GameObject placedObject = Instantiate(CurBuilding.prefab, preview.transform.position, preview.transform.rotation);
-            gridManager.OccupyArea(preview.CurrentGridPosition, preview.CurrentSizeData, placedObject);
+            GameObject placedObject = Instantiate(_curBuilding.Prefab, _preview.transform.position, _preview.transform.rotation);
+            PlacedBuilding placedBuilding = placedObject.AddComponent<PlacedBuilding>();
+            placedBuilding.Origin = _preview.CurrentGridPosition;
+            placedBuilding.Size = _preview.CurrentSizeData;
+            _gridManager.OccupyArea(_preview.CurrentGridPosition, _preview.CurrentSizeData, placedObject);
         }
     }
 }

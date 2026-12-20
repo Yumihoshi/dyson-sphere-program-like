@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 961f8b70e49ab0640af1b64192bff020, type: 3}
   m_Name: DrillRig
   m_EditorClassIdentifier: Assembly-CSharp::BuildingData
-  buildingName: Drill Rig
-  prefab: {fileID: 1414137611435204764, guid: cfbbf8ef35dd06840b5a1570f2e6be66, type: 3}
-  size: {x: 3, y: 8}
-  previewPrefab: {fileID: 1414137611435204764, guid: 77658b9c859b02649b5d9385da75d62f, type: 3}
+  BuildingName: Drill Rig
+  Prefab: {fileID: 1414137611435204764, guid: cfbbf8ef35dd06840b5a1570f2e6be66, type: 3}
+  Size: {x: 3, y: 8}
+  PreviewPrefab: {fileID: 1414137611435204764, guid: 77658b9c859b02649b5d9385da75d62f, type: 3}
