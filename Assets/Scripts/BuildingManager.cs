@@ -63,13 +63,13 @@ public class BuildingManager : MonoBehaviour
         _buildingMode = !_buildingMode;
         preview.gameObject.SetActive(_buildingMode);
     }
-    
+
     void PlaceBuilding()
     {
         if (Mouse.current.leftButton.wasPressedThisFrame && preview.CanPlace)
         {
             GameObject placedObject = Instantiate(CurBuilding.prefab, preview.transform.position, preview.transform.rotation);
-            gridManager.OccupyArea(preview.CurrentGridPosition, CurBuilding.size, placedObject);
+            gridManager.OccupyArea(preview.CurrentGridPosition, preview.CurrentSizeData, placedObject);
         }
     }
 }

@@ -8581,6 +8581,7 @@ MonoBehaviour:
   leftOutline: {fileID: 1280126097}
   rightOutline: {fileID: 1919055108}
   visualHolder: {fileID: 726186622}
+  outlineParts: {fileID: 1854670284}
 --- !u!1001 &729178788
 PrefabInstance:
   m_ObjectHideFlags: 0

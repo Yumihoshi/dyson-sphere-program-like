@@ -17,10 +17,11 @@ public class BuildingPreview : MonoBehaviour
     [SerializeField] Transform leftOutline;
     [SerializeField] Transform rightOutline;
     [SerializeField] Transform visualHolder;
+    [SerializeField] Transform outlineParts;
 
     public bool CanPlace => _canPlace;
     public Vector2Int CurrentGridPosition => _curGridPosition;
-    public Vector2Int CurrentSizeDate => CurrentSize;
+    public Vector2Int CurrentSizeData => CurrentSize;
     InputSystem_Actions _inputActions;
     bool _canPlace;
     Vector2Int _curGridPosition;
@@ -89,12 +90,16 @@ public class BuildingPreview : MonoBehaviour
 
         leftOutline.localPosition = new Vector3(-width / 2, 0.02f, 0);
         rightOutline.localPosition = new Vector3(width / 2, 0.02f, 0);
+
+        outlineParts.localRotation = transform.rotation;
     }
 
     void RotatePreview(CallbackContext context)
     {
         _rotation += 90;
         transform.rotation = Quaternion.Euler(0, _rotation, 0);
+        _curGridPosition = gridManager.ClampToGrid(_curGridPosition, CurrentSize);
+        transform.position = gridManager.GridToWorld(_curGridPosition, CurrentSize);
     }
 
     void UpdateVisual()
